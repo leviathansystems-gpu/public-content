@@ -1,4 +1,4 @@
-"""Package the reviewed public skills in the OpenAI compatibility layout."""
+"""Build the single-server planning package. Never upload or publish it here."""
 import json
 from pathlib import Path
 import sys
@@ -11,27 +11,27 @@ if len(sys.argv) != 2:
 plugin = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
 plugin.pop("$schema")
 plugin["interface"] = plugin["extensions"]["com.openai"].pop("interface")
+plugin["description"] = plugin["interface"]["longDescription"]
 plugin["skills"] = "./skills/"
 plugin["mcpServers"] = "./.mcp.json"
 servers = json.loads((root / "mcp.json").read_text(encoding="utf-8"))["mcpServers"]
-# Portable MCP 1.0.0 disallows server extensions. Only the ChatGPT package
-# declares anonymous access, and only for these two reviewed public URLs.
-origin = "https://www.leviathansystems.co"
-for name, server in servers.items():
-    if (set(server) != {"url", "type"} or server["type"] != "streamable-http"
-            or server["url"] not in (origin + "/mcp", origin + "/mcp/planning")):
-        raise ValueError(f"Review the authentication settings for {name}")
-    server.pop("type")
-    server["extensions"] = {"com.openai": {"auth": {"type": "none"}}}
+# The submission portal connects one MCP server per plugin. Keep both
+# connections in the portable kit and only the planner in the directory ZIP.
+name = "leviathan-planning"
+url = "https://www.leviathansystems.co/mcp/planning"
+if servers.get(name) != {"url": url, "type": "streamable-http"}:
+    raise ValueError("Review planner URL and authentication before packaging.")
+connection = {"url": url, "extensions": {"com.openai": {"auth": {"type": "none"}}}}
 
 def encode(value):
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
 
 files = {
     ".codex-plugin/plugin.json": encode(plugin),
-    ".mcp.json": encode({"mcpServers": servers}),
+    ".mcp.json": encode({"mcpServers": {name: connection}}),
+    "assets/leviathan.svg": (root / "assets/leviathan.svg").read_text(encoding="utf-8").encode(),
 }
-for skill in ("resource-research", "batch-retrieval", "deployment-estimate"):
+for skill in ("deployment-estimate", "rack-load", "capacity-check"):
     name = f"skills/leviathan-{skill}/SKILL.md"
     files[name] = (root / name).read_text(encoding="utf-8").encode()
 
