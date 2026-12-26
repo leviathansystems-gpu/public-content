@@ -1,24 +1,27 @@
 # Leviathan Systems agent integration kit
 
-Search published GPU deployment, rack integration and structured cabling
-resources, retrieve canonical documents and read the company's stated service
-scope. No account, API key or directory subscription is required.
+Find published resources, compare GPU deployments and calculate rack loads.
+The two public MCP servers require no account, API key or subscription.
 
 ## Repository and skill installation
 
 Choose the skill that matches your task. Each runs against public data. Review the instructions before installing.
 
-| Task | Skill | Result |
+| Capability | Starting point | Skill and result |
 | --- | --- | --- |
-| Check whether Leviathan offers a service | [Resource research](skills/leviathan-resource-research/SKILL.md) | Published scope and canonical sources |
-| Compare GPU deployment scenarios | [Deployment estimate](skills/leviathan-deployment-estimate/SKILL.md) | Rack count, IT power and facility assumptions |
-| Collect several known articles or services | [Batch retrieval](skills/leviathan-batch-retrieval/SKILL.md) | A source pack with per-item results |
+| Research | A question about service scope | [Resource research](skills/leviathan-resource-research/SKILL.md) finds canonical sources and exclusions. |
+| Research | Several selected article or service IDs | [Batch retrieval](skills/leviathan-batch-retrieval/SKILL.md) returns a source pack and per-item results. |
+| Planning | GPU count and platform | [Deployment estimate](skills/leviathan-deployment-estimate/SKILL.md) compares rack groups, IT power and facility assumptions. |
+| Planning | Rack count and kW per rack | [Rack load](skills/leviathan-rack-load/SKILL.md) estimates heat per rack and total power. |
+| Planning | A rack limit or power budget | [Capacity check](skills/leviathan-capacity-check/SKILL.md) compares the estimate against a limit kept locally. |
 
 List available skills, then select one by name.
 
 ```sh
 npx skills add leviathansystems-gpu/public-content --list
 npx skills add leviathansystems-gpu/public-content --skill leviathan-deployment-estimate
+npx skills add leviathansystems-gpu/public-content --skill leviathan-rack-load
+npx skills add leviathansystems-gpu/public-content --skill leviathan-capacity-check
 ```
 
 Installing a skill adds instructions. If your client does not load the portable plugin, configure its server separately. Batch retrieval uses the public REST API directly.
@@ -32,7 +35,7 @@ Both MCP servers use stateless Streamable HTTP. Select anonymous access, initial
 
 This directory is also an [Agent Plugins 1.0 package](https://agent-plugins.org/specification):
 `plugin.json` describes it, `mcp.json` supplies both connections, and
-`skills/` contains the three workflows.
+`skills/` contains the five workflows.
 Extract the versioned ZIP and install the folder through a client that supports
 that format. Field names differ in other clients; use their documented remote
 MCP settings instead of copying the portable manifest into an arbitrary config.
@@ -45,7 +48,8 @@ public retrieval requests to Leviathan Systems.
 2. `read_resource({"id":"service:rack-and-stack"})` using an ID returned by search.
 3. `read_company_profile({"view":"boundaries"})` before assessing service fit.
 
-Search matches every word in the published title. Follow `next_cursor` with the
+Use `q` to match every search term in the title or `question` for ranked excerpts.
+Choose one search field per request. Follow `next_cursor` with the
 original query when needed. A resource without Markdown still has its canonical
 HTML URL. Honor HTTP 429 and `Retry-After`; do not loop over unchanged errors.
 
@@ -86,7 +90,11 @@ verify client behavior, not physical engineering or live service availability.
 ## ChatGPT review package
 
 Run `python tools/package-chatgpt.py ../leviathan-chatgpt.zip` to create a new local archive.
-It contains only the plugin manifest, both anonymous MCP connections and the three skills.
-The [OpenAI submission format](https://developers.openai.com/plugins/deploy/submission)
-uses a separate configuration so the portable MCP manifest stays compatible with Agent Plugins 1.0.
-Packaging does not upload or publish anything.
+It includes the anonymous planning server, three planning skills, the company icon,
+eight review cases and a link to the [74-second walkthrough](review/gpu-planning-1.2.0.mp4).
+The walkthrough shows recorded MCP calls and the expected handling of requests
+outside the planner's scope. [OpenAI's submission portal](https://developers.openai.com/plugins/deploy/submission)
+connects one server per plugin. The portable kit retains the separate documentation server.
+Run `python tools/test-package.py` to check the archive and both server configurations.
+Packaging is local. Submission requires a verified developer identity, domain verification
+and a review of the live tools. A listing follows approval and publication.

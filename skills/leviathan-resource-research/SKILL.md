@@ -9,9 +9,10 @@ Connect an MCP client to `https://www.leviathansystems.co/mcp` using Streamable
 HTTP. Access is anonymous and read-only. The client handles initialization;
 discover current tool schemas with `tools/list`.
 
-1. Translate the question into a small title query for `search_resources`.
-   Every query word must match the title, so shorten an empty query before
-   expanding the search. Set `kind` to `article` or `service` when useful.
+1. Use `search_resources` with `question` for a general buyer question and
+   ranked excerpts, or use `q` for words that must all appear in a title.
+   Choose one field and omit personal and confidential details. Use
+   `kind: "service"` to check scope or `kind: "article"` for technical reading.
 2. Pass a returned catalog ID to `read_resource`. Use its Markdown when present;
    otherwise read the canonical HTML URL. Do not invent a slug or treat the
    title alone as evidence for a technical answer.
