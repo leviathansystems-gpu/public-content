@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leviathan-public-content",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Search published Leviathan Systems resources and run illustrative GPU deployment estimates.",
   "author": {
     "name": "Leviathan Systems",
@@ -96,7 +96,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 1.2.0 adds rack load and capacity checks alongside GPU scenario estimates. All three planning workflows use the anonymous Leviathan Systems planner."
+        "release_notes": "Version 1.2.1 follows the planner tool rename from create_deployment_worksheet to compare_deployment_scenarios. The tool still returns a CSV comparison. All three planning workflows use the anonymous Leviathan Systems planner."
       }
     }
   }

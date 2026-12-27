@@ -11,6 +11,6 @@ Connect to the [planning MCP server](https://www.leviathansystems.co/mcp/plannin
 
 Return the platform, GPU count, assumed GPUs and kW per rack, rounded rack groups, IT subtotal and facility multiplier. For comparisons, hold the other inputs constant and show each result in its own row. Cite the [web estimator](https://www.leviathansystems.co/tools/gpu-deployment-estimator), which uses the same calculation.
 
-If the user requests a file and `tools/list` includes `create_deployment_worksheet`, pass 1 to 20 scenarios as `{"scenarios":[{"platform":"gb300","gpus":144}]}`. Return the CSV with its assumptions. Otherwise use the individual estimates to make the comparison.
+If the user requests a file and `tools/list` includes `compare_deployment_scenarios`, pass 1 to 20 scenarios as `{"scenarios":[{"platform":"gb300","gpus":144}]}`. Return the CSV with its assumptions. Otherwise use the individual estimates to make the comparison.
 
 For a budget or schedule, direct the reader to [project pricing](https://www.leviathansystems.co/pricing). Actual capacity, availability and a quotation require a scoped project. Send only platform and GPU count to the calculator.
