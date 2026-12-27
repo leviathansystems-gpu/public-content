@@ -52,7 +52,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert int(svg.attrib["width"]) == int(svg.attrib["height"]) >= 48
         review = plugin["extensions"]["com.openai"]["review"]
         assert review["commerce"] is False
-        video = f"review/gpu-planning-{plugin['version']}.mp4"
+        # Recorded with kit 1.2.0. It stays valid while the reviewed tools below are unchanged.
+        video = "review/gpu-planning-1.2.0.mp4"
         assert review["demo_recording_url"] == (
             "https://raw.githubusercontent.com/leviathansystems-gpu/public-content/main/" + video)
         with (root / video).open("rb") as stream:
